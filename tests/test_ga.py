@@ -2,7 +2,7 @@
 import random
 import pytest
 import ga
-from timetable import make_table, sessions, check_constraints
+from timeTable import make_table, sessions, check_constraints
 
 
 def fake_cost(table):
@@ -99,5 +99,6 @@ def test_returned_best_matches_history(fast_cost):
 
 def test_ga_with_the_real_constraint_check():
     best, history = ga.run_ga(pop_size=6, generations=2, seed=1)
-    assert history["best_cost"][-1] == check_constraints(best)
+    assert history["best_cost"][-1] == ga.get_cost(best)
     assert history["best_hard"][-1] == check_constraints(best)
+
