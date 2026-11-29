@@ -25,6 +25,8 @@ for column, table in checks:
     if not sessions[column].isin(table["id"]).all():
         raise ValueError(f"Invalid IDs in sessions.csv: {column}")
 
+rooms["room_type"] = rooms["room_type"].replace({"seminar": "tutorial"})
+
 courses = courses.set_index("id")
 rooms = rooms.set_index("id")
 teachers = teachers.set_index("id")
