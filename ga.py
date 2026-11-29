@@ -1,12 +1,9 @@
 import random
-from timetable import make_table, copy_table, check_constraints, rooms
+from fitness import get_cost
+from timeTable import make_table, copy_table, check_constraints, rooms
 
 NUM_SLOTS = 40
 NUM_ROOMS = len(rooms)
-
-
-def get_cost(table):
-    return check_constraints(table)
 
 
 def make_population(size):
