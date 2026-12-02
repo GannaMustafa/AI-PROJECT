@@ -1,0 +1,13 @@
+,GA,MA
+runs,20.0,20.0
+mean_hard,21.15,18.0
+std_hard,1.8144159564878983,0.0
+best_hard,18.0,18.0
+mean_excess_over_floor,3.15,0.0
+runs_at_floor,1.0,20.0
+mean_gens_to_floor,127.0,0.8
+mean_soft,150.55,191.65
+mean_fitness,0.04544044399536388,0.0526315789473684
+mean_fitness_evals,9060.0,196.65
+mean_ls_trial_moves,0.0,83428.05
+mean_time_s,0.7829168902000078,0.1693482887499982
