@@ -1,0 +1,17 @@
+,GA,MA
+runs,20.0,20.0
+mean_hard,20.95,18.0
+std_hard,1.5719582155957412,0.0
+mean_excess_over_floor,2.95,0.0
+runs_at_floor,1.0,20.0
+mean_soft,87.75,0.0
+std_soft,22.692161874231285,0.0
+best_soft_at_floor,84.0,0.0
+"runs_at_optimum(hard=floor,soft=0)",0.0,20.0
+mean_gens_to_floor,147.0,0.15
+mean_gens_to_optimum,,0.55
+mean_fitness,0.04571526780597381,0.0526315789473684
+mean_fitness_evals,9060.0,176.65
+mean_ls_trial_moves,0.0,77665.95
+mean_total_time_s,1.1980432180999991,0.2964510887999978
+mean_time_to_optimum_s,,0.2956243872642517

@@ -1,0 +1,6 @@
+hard floor = 18; n = 20 paired runs (same seeds); alpha = 0.05
+excess hard violations     GA=       2.95  MA=       0.00  Wilcoxon p=0.000116  t-test p=8.17e-08  SIGNIFICANT
+soft penalty               GA=      87.75  MA=       0.00  Wilcoxon p=8.79e-05  t-test p=4.4e-13  SIGNIFICANT
+weighted cost              GA=   58370.65  MA=   50076.00  Wilcoxon p=8.84e-05  t-test p=6.82e-08  SIGNIFICANT
+full fitness evaluations   GA=    9060.00  MA=     176.65  Wilcoxon p=8.7e-05  t-test p=2.02e-45  SIGNIFICANT
+total runtime (s)          GA=       1.20  MA=       0.30  Wilcoxon p=1.91e-06  t-test p=1.62e-19  SIGNIFICANT

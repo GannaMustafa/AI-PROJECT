@@ -11,7 +11,7 @@ import plotly.express as px
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 MEMBER4_DIR = PROJECT_ROOT / "Member4_Final"
-MEMBER5_DIR = PROJECT_ROOT / "ZEMA'S_Final_Version" / "member5_v2"
+MEMBER5_DIR = PROJECT_ROOT / "ZEMAS_Final_Version" / "member5_v2"
 RESULTS_DIR = MEMBER5_DIR / "results"
 
 for folder in (MEMBER4_DIR, MEMBER5_DIR, PROJECT_ROOT):

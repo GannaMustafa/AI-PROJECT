@@ -11,6 +11,7 @@ for performance plots but can be ignored by the interface.
 
 import random
 
+import fitness
 import timeTable
 from integration_adapter import TeamOperators, TeamProblem, hard_floor as compute_hard_floor
 from memetic import run_memetic
@@ -30,8 +31,13 @@ def run_ma(pop_size=60, generations=150, crossover_rate=0.8,
     def hard_of(chrom):
         return timeTable.check_constraints(chrom)
 
-    def should_stop(chrom, _cost):
-        return hard_of(chrom) <= floor
+    # SOFT VERSION: stop only at the PROVEN optimum. soft >= 0 always, and hard >= floor always, so
+    # cost >= HARD_W * floor; reaching exactly that value cannot be improved, so stopping is lossless.
+    # (Stopping merely at the hard floor, as before, would leave the soft penalties unoptimised.)
+    optimum_cost = fitness.HARD_W * floor
+
+    def should_stop(chrom, cost):
+        return cost <= optimum_cost
 
     best, rows = run_memetic(
         problem,
