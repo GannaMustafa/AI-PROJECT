@@ -14,10 +14,18 @@ MEMBER4_DIR = PROJECT_ROOT / "Member4_Final"
 MEMBER5_DIR = PROJECT_ROOT / "ZEMAS_Final_Version" / "member5_v2"
 RESULTS_DIR = MEMBER5_DIR / "results"
 
-for folder in (MEMBER4_DIR, MEMBER5_DIR, PROJECT_ROOT):
+# Set module search priority:
+# Member 5 first, then Member 4, then the project root.
+for folder in (MEMBER5_DIR, MEMBER4_DIR, PROJECT_ROOT):
     folder_string = str(folder)
-    if folder_string not in sys.path:
-        sys.path.insert(0, folder_string)
+    if folder_string in sys.path:
+        sys.path.remove(folder_string)
+
+sys.path[:0] = [
+    str(MEMBER5_DIR),
+    str(MEMBER4_DIR),
+    str(PROJECT_ROOT),
+]
 
 os.chdir(PROJECT_ROOT)
 
@@ -33,283 +41,22 @@ def render_html(content):
     import textwrap
     st.html(textwrap.dedent(content).strip())
 
+def load_css(file_name):
+    css_path = PROJECT_ROOT / file_name
 
-st.markdown("""
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0');
+    if not css_path.exists():
+        st.error(f"CSS file not found: {css_path}")
+        return
 
-:root {
-    --pink: #FADCFE;
-    --mint: #C7F3F6;
-    --white: #FEFDF9;
-    --blue: #A4C6E9;
-    --periwinkle: #838BCC;
-    --lavender: #B8AEE3;
+    with open(css_path, "r", encoding="utf-8") as file:
+        css = file.read()
 
-    --text: #30334D;
-    --muted: #777B94;
-    --border: #EAE8F0;
-}
-/* GLOBAL */
-#MainMenu, footer {
-    visibility: hidden;
-}
-.stApp {
-    background-color: var(--white);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-}
-.block-container {
-    max-width: 100%;
-    padding: 2rem 2.5rem 3rem 2rem;
-}
-/* GOOGLE ICONS */
-.material-symbol {
-    font-family: 'Material Symbols Outlined';
-    font-weight: normal;
-    font-style: normal;
-    font-feature-settings: 'liga';
-    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    font-size: 21px;
-    line-height: 1;
-    display: inline-flex;
-    align-items: center;
-    vertical-align: middle;
-    white-space: nowrap;
-    -webkit-font-smoothing: antialiased;
-}
-/* SIDEBAR */
-[data-testid="stSidebar"] {
-    background: #FFFFFF;
-    border-right: 1px solid var(--border);
-}
-[data-testid="stSidebar"] > div:first-child {
-    padding: 1.5rem 1rem;
-}
-.sidebar-brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 5px;
-}
-.brand-icon {
-    background: #F0EEFA;
-    color: var(--periwinkle);
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-.brand-icon .material-symbol {
-    font-size: 25px;
-}
-.brand-name {
-    color: var(--text);
-    font-size: 17px;
-    font-weight: 800;
-}
-.brand-subtitle {
-    color: var(--muted);
-    font-size: 11px;
-    margin-left: 54px;
-    margin-bottom: 28px;
-}
-.sidebar-label {
-    color: #999AAF;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    margin: 20px 0 10px 12px;
-}
-.nav-link {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 14px;
-    margin: 5px 0;
-    border-radius: 10px;
-    text-decoration: none !important;
-    color: #626680 !important;
-    font-size: 13px;
-    font-weight: 600;
-    transition: all 0.2s ease;
-}
-.nav-link:hover {
-    background: #F0EEFA;
-    color: var(--periwinkle) !important;
-}
-.nav-link .material-symbol {
-    color: #9396AB;
-}
-.nav-link:hover .material-symbol {
-    color: var(--periwinkle);
-}
-.sidebar-info {
-    background: #F8F7FC;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 15px;
-    margin-top: 30px;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 2;
-}
-/* HEADER */
-.page-title {
-    font-size: 29px;
-    font-weight: 800;
-    color: var(--text);
-    letter-spacing: -0.8px;
-}
-.page-subtitle {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 5px;
-}
-.status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: #EAF8F7;
-    color: #4F9695;
-    padding: 8px 13px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 600;
-}
-/* SECTIONS */
-.section-anchor {
-    scroll-margin-top: 20px;
-}
-.section-heading {
-    color: var(--text);
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-    margin-bottom: 5px;
-}
-.section-description {
-    color: var(--muted);
-    font-size: 12px;
-    margin-bottom: 20px;
-}
-.section-space {
-    height: 45px;
-}
-/* METRIC CARDS */
-.metric-card {
-    background: #FFFFFF;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 19px;
-    min-height: 125px;
-    box-shadow: 0 2px 8px rgba(60, 60, 90, 0.025);
-}
-.metric-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.metric-icon {
-    width: 37px;
-    height: 37px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-}
-.metric-icon .material-symbol {
-    font-size: 21px;
-}
-.metric-value {
-    font-size: 27px;
-    font-weight: 800;
-    color: var(--text);
-    margin-top: 13px;
-}
-.metric-label {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 3px;
-    font-weight: 500;
-}
-/* CONTENT CARDS */
-.content-card {
-    background: #FFFFFF;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px;
-    box-shadow: 0 2px 8px rgba(60, 60, 90, 0.025);
-}
-.card-title {
-    color: var(--text);
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 12px;
-}
-/* BUTTONS */
-.stButton > button {
-    background: var(--periwinkle);
-    color: white;
-    border: none;
-    border-radius: 9px;
-    font-weight: 600;
-    height: 43px;
-    transition: 0.2s;
-}
-.stButton > button:hover {
-    background: #717BBF;
-    color: white;
-    border: none;
-}
-/* INPUTS */
-.stSelectbox > div > div {
-    background: #FFFFFF;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-}
-/* DATAFRAMES */
-[data-testid="stDataFrame"] {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-}
-/* DIVIDER */
-hr {
-    border-color: var(--border);
-}
-/* MOBILE */
-@media (max-width: 768px) {
-    .block-container {
-        padding: 1rem;
-    }
-    .page-title {
-        font-size: 23px;
-    }
-}
+    st.markdown(
+        f"<style>\n{css}\n</style>",
+        unsafe_allow_html=True
+    )
 
-
-
-/* GENERATED WEEKLY TIMETABLE */
-.timetable-scroll { overflow-x: auto; width: 100%; }
-.timetable-grid { width: 100%; min-width: 1050px; border-collapse: separate; border-spacing: 6px; }
-.timetable-grid th { background: #F7F6FB; color: #555A76; font-size: 12px; font-weight: 700; padding: 12px 9px; text-align: center; border: 1px solid #EAE8F0; border-radius: 8px; }
-.timetable-grid .time-head { min-width: 125px; }
-.timetable-grid .period-head { text-align: left; min-width: 125px; vertical-align: middle; }
-.timetable-grid .period-head span { display: block; color: #8589A1; font-size: 10px; font-weight: 500; margin-top: 5px; }
-.timetable-grid td { min-width: 155px; width: 17%; background: #FFFFFF; border: 1px solid #EAE8F0; border-radius: 9px; padding: 6px; vertical-align: top; }
-.session-card { border-radius: 8px; padding: 9px; margin: 2px 0 6px; line-height: 1.35; }
-.session-course { font-size: 12px; font-weight: 800; }
-.session-title { font-size: 10px; font-weight: 600; margin-top: 2px; }
-.session-meta { font-size: 10px; margin-top: 5px; opacity: .88; }
-.empty-slot { color: #B0B2C2; text-align: center; padding: 16px 5px; font-size: 12px; }
-
-</style>
-""", unsafe_allow_html=True)
+load_css("styles.css")
 
 @st.cache_resource(show_spinner=False)
 def load_team_modules():
@@ -318,6 +65,13 @@ def load_team_modules():
     import fitness
     import ga
     import ma
+    print("Loaded modules:")
+    print("Data loader:", data_loader.__file__)
+    print("Time table:", timeTable.__file__)
+    print("Fitness:", fitness.__file__)
+    print("GA:", ga.__file__)
+    print("MA:", ma.__file__)
+
 
     return data_loader, timeTable, fitness, ga, ma
 
@@ -501,7 +255,16 @@ def load_experiment_results():
     if not runs_file.exists():
         return None
     data = pd.read_csv(runs_file)
-    required = {"algo", "hard", "soft", "evals", "ls_evals", "time_s"}
+    required = {
+        "algo",
+        "seed",
+        "hard",
+        "soft",
+        "cost",
+        "evals",
+        "ls_evals",
+        "time_s",
+    }
     if not required.issubset(data.columns):
         return None
     return data
@@ -638,8 +401,10 @@ if run_button:
             result = run_selected_algorithm(algorithm)
         st.session_state["optimization_result"] = result
         st.session_state["run_message"] = (
-            f"{algorithm} completed. Best hard-constraint cost: "
-            f"{result['evaluation']['hard']}."
+            f"{algorithm} completed. "
+            f"Hard violations: {result['evaluation']['hard']}, "
+            f"soft penalty: {result['evaluation']['soft']}, "
+            f"weighted objective: {result['evaluation']['cost']:,}."
         )
         st.rerun()
     except Exception as exc:
@@ -653,10 +418,27 @@ if "optimization_result" in st.session_state:
     current = st.session_state["optimization_result"]
     schedule = current["schedule"]
 
-    col1, col2, col3 = st.columns(3)
-    col1.metric("Algorithm", "GA" if "GA" in current["algorithm"] else "MA")
-    col2.metric("Hard Violations", current["evaluation"]["hard"])
-    col3.metric("Soft Penalty", current["evaluation"]["soft"])
+    col1, col2, col3, col4 = st.columns(4)
+
+    col1.metric(
+        "Algorithm",
+        "GA" if "GA" in current["algorithm"] else "MA"
+    )
+
+    col2.metric(
+        "Hard Violations",
+        current["evaluation"]["hard"]
+    )
+
+    col3.metric(
+        "Soft Penalty",
+        current["evaluation"]["soft"]
+    )
+
+    col4.metric(
+        "Weighted Objective",
+        f"{current['evaluation']['cost']:,}"
+    )
 
     st.markdown("**Weekly Timetable**")
     render_weekly_grid(schedule)
@@ -708,35 +490,82 @@ if has_result:
     p3.metric("Generations", current["generations"])
     p4.metric("Local Search Moves", f"{current['local_search_evals']:,}")
 
+
     history = current["history"]
-    best_values = history.get("best_hard", history.get("best_cost", []))
-    average_values = history.get("avg_cost", [])
 
-    # GA's history contains an extra final-population summary after its 150 generations.
-    if "GA" in current["algorithm"] and len(best_values) > 1:
-        best_values = best_values[:-1]
-        average_values = average_values[:-1]
+    # The algorithms now optimize weighted hard + soft penalties.
+    best_hard_values = history.get("best_hard", [])
+    best_cost_values = history.get("best_cost", [])
+    average_cost_values = history.get("avg_cost", [])
 
-    if best_values:
-        history_df = pd.DataFrame({
-            "Generation": range(1, len(best_values) + 1),
-            "Best Hard Violations": best_values,
+    # GA stores one additional final-population summary.
+    if "GA" in current["algorithm"]:
+        if len(best_hard_values) > 1:
+            best_hard_values = best_hard_values[:-1]
+        if len(best_cost_values) > 1:
+            best_cost_values = best_cost_values[:-1]
+        if len(average_cost_values) > 1:
+            average_cost_values = average_cost_values[:-1]
+
+    if best_hard_values and best_cost_values:
+        chart_col1, chart_col2 = st.columns(2)
+
+        # Chart 1: Hard constraint violations
+        hard_df = pd.DataFrame({
+            "Generation": range(1, len(best_hard_values) + 1),
+            "Best Hard Violations": best_hard_values,
         })
-        if len(average_values) == len(best_values):
-            history_df["Average Population Cost"] = average_values
 
-        fig = px.line(
-            history_df,
+        fig_hard = px.line(
+            hard_df,
             x="Generation",
-            y=[c for c in history_df.columns if c != "Generation"],
+            y="Best Hard Violations",
+            markers=True,
+            color_discrete_sequence=["#838BCC"],
+            title="Hard Constraint Optimization"
+        )
+
+        fig_hard.update_layout(
+            yaxis_title="Number of Hard Violations",
+            xaxis_title="Generation"
+        )
+
+        chart_col1.plotly_chart(
+            make_plot_layout(fig_hard, 370),
+            use_container_width=True
+        )
+
+        # Chart 2: Weighted hard + soft objective
+        cost_df = pd.DataFrame({
+            "Generation": range(1, len(best_cost_values) + 1),
+            "Best Weighted Cost": best_cost_values,
+        })
+
+        if len(average_cost_values) == len(best_cost_values):
+            cost_df["Average Population Cost"] = average_cost_values
+
+        fig_cost = px.line(
+            cost_df,
+            x="Generation",
+            y=[c for c in cost_df.columns if c != "Generation"],
             markers=True,
             color_discrete_sequence=["#838BCC", "#A4C6E9"],
-            title="Optimization Convergence"
+            title="Weighted Fitness Convergence"
         )
-        fig.update_layout(yaxis_title="Hard-constraint cost", xaxis_title="Generation")
-        st.plotly_chart(make_plot_layout(fig, 370), use_container_width=True)
+
+        fig_cost.update_layout(
+            yaxis_title="Weighted Hard + Soft Cost",
+            xaxis_title="Generation"
+        )
+
+        chart_col2.plotly_chart(
+            make_plot_layout(fig_cost, 370),
+            use_container_width=True
+        )
+
     else:
-        st.info("This algorithm did not return generation history.")
+        st.info("This algorithm did not return complete optimization history.")
+
 else:
     cols = st.columns(3)
     for col, label, icon in zip(
@@ -805,8 +634,9 @@ if benchmark_runs is not None and not benchmark_runs.empty:
     st.markdown("**Experimental Summary**")
     st.dataframe(summary, use_container_width=True, hide_index=True)
     st.caption(
-        "These are saved benchmark experiments, not the timing of the latest dashboard run. "
-        "Soft penalties are reported separately and are not optimized by either algorithm."
+        "The optimization objective combines hard and soft penalties using a weighted cost. "
+        "One hard violation is always more expensive than the maximum possible soft penalty. "
+        "Therefore, the algorithms prioritize minimizing hard violations, then minimize soft penalties."
     )
 
     member4_results_file = MEMBER4_DIR / "results_real.csv"
@@ -820,11 +650,11 @@ if benchmark_runs is not None and not benchmark_runs.empty:
                     x="setting",
                     y="mean_best",
                     color="setting",
-                    title="Mean Hard Cost Across Experiment Settings",
+                    title="Mean Weighted Objective Across Experiment Settings",
                     color_discrete_sequence=["#A4C6E9", "#838BCC", "#B8AEE3", "#C7F3F6", "#FADCFE"],
                     text_auto=".2f",
                 )
-                fig_ma_rates.update_layout(showlegend=False, xaxis_title="Experiment setting", yaxis_title="Mean hard cost")
+                fig_ma_rates.update_layout(showlegend=False, xaxis_title="Experiment setting", yaxis_title="Weighted hard + soft cost")
                 st.plotly_chart(make_plot_layout(fig_ma_rates, 340), use_container_width=True)
 
     member5_stats_file = RESULTS_DIR / "stats.txt"
@@ -841,7 +671,7 @@ else:
 render_html('<div class="section-space"></div>')
 render_html('<div id="constraints" class="section-anchor"></div>')
 render_html('<div class="section-heading">Constraint Analysis</div>')
-render_html('<div class="section-description">Inspect hard-constraint violations and separately reported soft constraints.</div>')
+render_html('<div class="section-description">Analyze hard and soft constraints that contribute to the optimization objective.</div>')
 
 if has_result:
     current = st.session_state["optimization_result"]
@@ -897,10 +727,6 @@ if has_result:
         fig_soft.update_layout(showlegend=False)
         st.plotly_chart(make_plot_layout(fig_soft, 360), use_container_width=True)
 
-    st.caption(
-        "Hard breakdown sums to the official fitness cost. Soft constraints are reporting-only: "
-        "get_cost() does not include them, so GA and MA do not optimize them."
-    )
 else:
     st.info("Run GA or MA to see the hard- and soft-constraint breakdown for its timetable.")
 
