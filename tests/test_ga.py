@@ -2,7 +2,7 @@
 import random
 import pytest
 import ga
-from timeTable import make_table, sessions, check_constraints
+from timetable import make_table, sessions, check_constraints
 
 
 def fake_cost(table):

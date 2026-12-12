@@ -4,7 +4,7 @@ import csv
 import random
 import statistics
 
-import timeTable
+import timetable
 from integration_adapter import TeamOperators, TeamProblem, hard_floor
 from memetic import run_memetic
 
@@ -44,7 +44,7 @@ def run_setting(problem, name, ls_rate, generations):
             seed=seed,
             operators=TeamOperators(),
             rnd=random,
-            hard_fn=lambda chrom: timeTable.check_constraints(chrom),
+            hard_fn=lambda chrom: timetable.check_constraints(chrom),
         )
         last = history[-1]
         bests.append(last['best'])

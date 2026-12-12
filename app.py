@@ -31,7 +31,7 @@ os.chdir(PROJECT_ROOT)
 
 
 st.set_page_config(
-    page_title="Timetable Optimizer",
+    page_title="timetable Optimizer",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -61,19 +61,19 @@ load_css("styles.css")
 @st.cache_resource(show_spinner=False)
 def load_team_modules():
     import data_loader
-    import timeTable
+    import timetable
     import fitness
     import ga
     import ma
     print("Loaded modules:")
     print("Data loader:", data_loader.__file__)
-    print("Time table:", timeTable.__file__)
+    print("Time table:", timetable.__file__)
     print("Fitness:", fitness.__file__)
     print("GA:", ga.__file__)
     print("MA:", ma.__file__)
 
 
-    return data_loader, timeTable, fitness, ga, ma
+    return data_loader, timetable, fitness, ga, ma
 
 
 try:

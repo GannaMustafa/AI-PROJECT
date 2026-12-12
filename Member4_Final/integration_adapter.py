@@ -7,7 +7,7 @@
 
 Team files used:
     data_loader.py + data/*.csv   -> Member 1 (real dataset)
-    timeTable.py                  -> Member 2 ([slot, room] representation)
+    timetable.py                  -> Member 2 ([slot, room] representation)
     fitness.py                    -> Member 5 (official get_cost)
     ga.py                         -> Member 3 (same operator rules)
 
@@ -16,23 +16,23 @@ Our files that use this adapter:
 """
 
 import fitness
-import timeTable
+import timetable
 
 
 class TeamProblem:
     """Same interface as our mock Problem, but backed by the real team data."""
 
     def __init__(self):
-        self.n = len(timeTable.sessions)
-        self.num_slots = len(timeTable.time_slots)
-        self.num_rooms = len(timeTable.rooms)
+        self.n = len(timetable.sessions)
+        self.num_slots = len(timetable.time_slots)
+        self.num_rooms = len(timetable.rooms)
         # Save columns once so we never use slow pandas row lookup inside loops
-        self.teachers = list(timeTable.sessions["teacher_id"])
-        self.courses = list(timeTable.sessions["course_id"])
-        self.session_types = list(timeTable.sessions["session_type"])
-        self.students = list(timeTable.sessions["students"])
-        self.capacity = list(timeTable.rooms["capacity"])
-        self.room_types = list(timeTable.rooms["room_type"])
+        self.teachers = list(timetable.sessions["teacher_id"])
+        self.courses = list(timetable.sessions["course_id"])
+        self.session_types = list(timetable.sessions["session_type"])
+        self.students = list(timetable.sessions["students"])
+        self.capacity = list(timetable.rooms["capacity"])
+        self.room_types = list(timetable.rooms["room_type"])
         self.depts = list(fitness.SESSION_DEPT)            # SOFT
         self.slot_day = list(fitness.SLOT_DAY)             # SOFT
         self._cache = None
@@ -41,7 +41,7 @@ class TeamProblem:
     # ---- representation helpers used by local_search.py ----
     def copy(self, chrom):
         self._cache = None
-        return timeTable.copy_table(chrom)
+        return timetable.copy_table(chrom)
 
     def get_slot(self, chrom, i):
         return chrom[i][0]
@@ -57,7 +57,7 @@ class TeamProblem:
 
     # ---- Problem interface used by memetic.py ----
     def random_individual(self, rnd=None):
-        return timeTable.make_table()
+        return timetable.make_table()
 
     def penalty(self, chrom):
         """Official fitness only: Member 5's fitness.get_cost."""
@@ -165,15 +165,15 @@ class TeamOperators:
             child1 = []
             for i in range(n):
                 child1.append(a[i] if rnd.random() < 0.5 else b[i])
-        return timeTable.copy_table(child1)
+        return timetable.copy_table(child1)
 
     def mutate(self, chrom, num_slots, rate, rnd):
-        child = timeTable.copy_table(chrom)
+        child = timetable.copy_table(chrom)
         for i in range(len(child)):
             if rnd.random() < rate:
                 what = rnd.choice(["slot", "room", "both"])
                 if what in ("slot", "both"):
                     child[i][0] = rnd.randrange(num_slots)
                 if what in ("room", "both"):
-                    child[i][1] = rnd.randrange(len(timeTable.rooms))
+                    child[i][1] = rnd.randrange(len(timetable.rooms))
         return child

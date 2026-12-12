@@ -1,18 +1,18 @@
 # Tests for fitness.py (Member 5) - SOFT VERSION
 import random
 import fitness
-import timeTable
+import timetable
 from integration_adapter import hard_floor as m4_floor
 
 
 def _t(seed):
-    random.seed(seed); return timeTable.make_table()
+    random.seed(seed); return timetable.make_table()
 
 
 def test_hard_part_is_check_constraints():
     for s in range(30):
         t = _t(s)
-        assert fitness.hard_cost(t) == timeTable.check_constraints(t)
+        assert fitness.hard_cost(t) == timetable.check_constraints(t)
         assert fitness.get_cost(t) == fitness.HARD_W * fitness.hard_cost(t) + fitness.soft_cost(t)
 
 
