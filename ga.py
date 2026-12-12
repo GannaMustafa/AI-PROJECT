@@ -1,6 +1,8 @@
 import random
+import sys
+sys.path.append("ZEMAS_Final_Version/member5_v2")
 from fitness import get_cost
-from timeTable import make_table, copy_table, check_constraints, rooms
+from timetable import make_table, copy_table, check_constraints, rooms
 
 NUM_SLOTS = 40
 NUM_ROOMS = len(rooms)

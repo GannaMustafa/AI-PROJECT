@@ -9,19 +9,19 @@ violation is always worse than ANY amount of soft penalty. => a timetable with f
 violations is always better, and soft only breaks ties between equal-hard timetables.
 
 get_cost(t)  = HARD_W * hard(t) + soft(t)
-hard_cost(t) = timeTable.check_constraints(t)           (Member 2's rules, unchanged)
+hard_cost(t) = timetable.check_constraints(t)           (Member 2's rules, unchanged)
 fitness(t)   = 1 / (1 + get_cost / HARD_W)               (= 1/(1 + hard + soft/HARD_W), in (0,1])
 """
-import timeTable
+import timetable
 
-_teacher = timeTable.session_teacher_ids
-_course = timeTable.session_course_ids
-_stype = timeTable.session_types
-_students = timeTable.session_students
-_cap = timeTable.room_capacities
-_rtype = timeTable.room_types
-SESSION_DEPT = timeTable.sessions["department"].tolist()
-SLOT_DAY = timeTable.time_slots["weekday"].tolist()
+_teacher = timetable.session_teacher_ids
+_course = timetable.session_course_ids
+_stype = timetable.session_types
+_students = timetable.session_students
+_cap = timetable.room_capacities
+_rtype = timetable.room_types
+SESSION_DEPT = timetable.sessions["department"].tolist()
+SLOT_DAY = timetable.time_slots["weekday"].tolist()
 _dept, _day = SESSION_DEPT, SLOT_DAY
 N = len(_course)
 
@@ -52,7 +52,7 @@ def _extra(counter):
     return sum(c - 1 for c in counter.values() if c > 1)
 
 def hard_cost(table):
-    return timeTable.check_constraints(table)
+    return timetable.check_constraints(table)
 
 def hard_breakdown(table):
     room, teach, crs = {}, {}, {}
@@ -108,6 +108,6 @@ def hard_floor():
     return int(total)
 
 if __name__ == "__main__":
-    t = timeTable.make_table()
+    t = timetable.make_table()
     print("HARD_W =", HARD_W, "| soft upper bound =", soft_upper_bound())
     print(evaluate(t))
